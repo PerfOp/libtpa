@@ -345,9 +345,12 @@ struct packet *ut_make_input_pkt_chain(struct tcp_sock *tsock, int nr_pkt, int *
 			packet_chain(pkts[0], pkts[i]);
 	}
 
-	pkts[0]->to_read = pkts[0];
-
-	return pkts[0];
+	if(nr_pkt>0){
+		pkts[0]->to_read = pkts[0];
+		return pkts[0];
+	}else{
+		return NULL;
+	}
 }
 
 void ut_make_input_pkt_bulk_with_seq(struct tcp_sock *tsock, struct packet **pkts,
